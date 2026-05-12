@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Calm Project - Features Layout</title>
+    <style>
+        :root {
+            --yellow-light: #FEF9E7;
+            --blue-pastel: #EBF5FB;
+            --blue-main: #3498DB;
+            --yellow-main: #F1C40F;
+            --text-dark: #2C3E50;
+            --white: #FFFFFF;
+            --gemini-color: #8e44ad;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blue-pastel);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .feature-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        h2 { margin: 0; font-size: 22px; color: var(--blue-main); }
+
+        /* Tính năng 1: SOS */
+        .sos-box {
+            background: #FDEDEC;
+            border: 2px dashed #E74C3C;
+            border-radius: 15px;
+            text-align: center;
+            padding: 30px;
+        }
+        .breathing-circle {
+            width: 100px;
+            height: 100px;
+            background: #E74C3C;
+            border-radius: 50%;
+            margin: 20px auto;
+            opacity: 0.6;
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        /* Tính năng 2: Vitamin */
+        .vitamin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .vitamin-card {
+            background: var(--yellow-light);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--yellow-main);
+            cursor: pointer;
+        }
+
+        /* Tính năng 3: Hộp thư ẩn danh + AI Analysis */
+        .letter-box {
+            background: #F4F6F7;
+            padding: 20px;
+            border-radius: 15px;
+            font-style: italic;
+            border-left: 5px solid var(--blue-main);
+            margin-bottom: 10px;
+        }
+        .ai-feedback {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--gemini-color);
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Tính năng 4: Tải về */
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FDFEFE;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid #D5DBDB;
+        }
+        .btn-download {
+            background: var(--blue-main);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Tính năng 5: Playlist */
+        .audio-player {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .audio-btn {
+            background: #fff;
+            border: 1px solid #3498DB;
+            padding: 12px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Tính năng 6: Bản đồ */
+        .call-btn {
+            background: #E74C3C;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            display: block;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        /* ✨ AI Chatbot Styles */
+        .ai-chat-container {
+            border: 2px solid var(--gemini-color);
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+        .ai-chat-header {
+            background: var(--gemini-color);
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+        }
+        .ai-chat-messages {
+            height: 150px;
+            overflow-y: auto;
+            padding: 15px;
+            font-size: 14px;
+            background: #fafafa;
+        }
+        .ai-input-group {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        .ai-input {
+            flex-grow: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+        }
+        .ai-send-btn {
+            background: var(--gemini-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-dots {
+            display: inline-block;
+        }
+        .loading-dots::after {
+            content: '...';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tính năng 1: SOS -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #FDEDEC;">🚨</div>
+            <h2>1. SOS - Bình tĩnh lại</h2>
+        </div>
+        <div class="sos-box">
+            <p>Hít vào khi vòng tròn to lên, thở ra khi nó nhỏ lại...</p>
+            <div class="breathing-circle"></div>
+            <p><strong>Kỹ thuật Box Breathing</strong></p>
+        </div>
+    </section>
+
+    <!-- ✨ MỚI: Tính năng AI Đồng hành -->
+    <section class="feature-section" id="ai-companion">
+        <div class="header">
+            <div class="icon-circle" style="background: #f3e5f5;">✨</div>
+            <h2>Người bạn AI chữa lành</h2>
+        </div>
+        <div class="ai-chat-container">
+            <div class="ai-chat-header">Trò chuyện cùng Gemini</div>
+            <div class="ai-chat-messages" id="chat-messages">
+                Chào bạn, mình là người bạn đồng hành AI của The Calm Project. Hôm nay bạn thấy thế nào? Hãy chia sẻ với mình nhé.
+            </div>
+            <div class="ai-input-group">
+                <input type="text" id="user-input" class="ai-input" placeholder="Viết gì đó cho mình...">
+                <button class="ai-send-btn" onclick="sendMessage()">✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tính năng 2: Vitamin -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #FEF9E7;">🎁</div>
+            <h2>2. Vitamin Hành Động</h2>
+        </div>
+        <p>Chọn một "Vitamin" để nạp năng lượng ngay:</p>
+        <div class="vitamin-grid">
+            <div class="vitamin-card" onclick="alert('Hãy đi uống 200ml nước nhé!')">💧<br>Uống 1 cốc nước</div>
+            <div class="vitamin-card" onclick="alert('Bật bài nhạc yêu thích ngay thôi!')">🎶<br>Nghe 1 bài nhạc</div>
+            <div class="vitamin-card" onclick="alert('Viết vào ghi chú điện thoại nhé!')">📝<br>Viết 3 điều tốt</div>
+            <div class="vitamin-card" onclick="alert('Đứng lên vươn vai nào!')">🚶<br>Đi bộ 5 phút</div>
+        </div>
+    </section>
+
+    <!-- Tính năng 3: Hộp thư ẩn danh + ✨ AI Lắng Nghe -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #EBF5FB;">✉️</div>
+            <h2>3. Hộp thư Tự sự</h2>
+        </div>
+        <div class="letter-box" id="current-letter">
+            "Dạo này con ôn 3 môn cùng lúc, con cảm thấy thực sự quá tải và mất ngủ..."
+        </div>
+        <button onclick="analyzeMood()" style="width:100%; padding:10px; border-radius:10px; border:none; background: var(--gemini-color); color:white; cursor:pointer;">
+            ✨ Nhận lời khuyên từ AI chuyên gia
+        </button>
+        <div class="ai-feedback" id="ai-mood-feedback"></div>
+    </section>
+
+    <!-- Tính năng 4: Góc tải về -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #EAFAF1;">📥</div>
+            <h2>4. Góc tải về</h2>
+        </div>
+        <div class="download-item">
+            <span>📅 Study Planner A4</span>
+            <a href="#" class="btn-download">Tải về</a>
+        </div>
+        <div class="download-item">
+            <span>🎨 Mood Tracker</span>
+            <a href="#" class="btn-download">Tải về</a>
+        </div>
+        <div class="download-item">
+            <span>📱 Wallpaper Affirmation</span>
+            <a href="#" class="btn-download">Tải về</a>
+        </div>
+    </section>
+
+    <!-- Tính năng 5: Playlist -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #F5EEF8;">🎧</div>
+            <h2>5. Trạm âm thanh</h2>
+        </div>
+        <div class="audio-player">
+            <div class="audio-btn">🎯 Tập trung (Sóng Alpha)</div>
+            <div class="audio-btn">🌿 Thư giãn (Lo-fi Chill)</div>
+            <div class="audio-btn">🌙 Ngủ ngon (Tiếng mưa)</div>
+        </div>
+    </section>
+
+    <!-- Tính năng 6: Bản đồ cứu viện -->
+    <section class="feature-section">
+        <div class="header">
+            <div class="icon-circle" style="background: #FDEDEC;">🗺️</div>
+            <h2>6. Bản đồ Cứu viện</h2>
+        </div>
+        <p>Nếu bạn thấy quá khó khăn, đừng ngần ngại gọi nhé:</p>
+        <a href="tel:111" class="call-btn">GỌI TỔNG ĐÀI 111 (MIỄN PHÍ)</a>
+        <a href="#" class="call-btn" style="background: #3498DB;">CHAT VỚI THẦY CÔ TÂM LÝ</a>
+    </section>
+
+    <script>
+        const apiKey = ""; // Sẽ được hệ thống cung cấp tự động
+
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (e) {
+                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                }
+            }
+            return "Xin lỗi, mình đang gặp chút trục trặc. Bạn thử lại sau nhé!";
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const messages = document.getElementById('chat-messages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add user message
+            messages.innerHTML += `<div style="margin-top:10px; color:var(--blue-main);"><b>Bạn:</b> ${text}</div>`;
+            input.value = '';
+            
+            const loadingId = 'loading-' + Date.now();
+            messages.innerHTML += `<div id="${loadingId}" style="margin-top:10px; font-style:italic;">Gemini đang suy nghĩ<span class="loading-dots"></span></div>`;
+            messages.scrollTop = messages.scrollHeight;
+
+            const systemPrompt = "Bạn là một chuyên gia tâm lý thân thiện dành cho học sinh THPT trong dự án The Calm Project. Hãy trả lời ngắn gọn (dưới 3 câu), dùng giọng văn ấm áp, vỗ về và luôn khích lệ người dùng.";
+            const aiResponse = await callGemini(text, systemPrompt);
+            
+            document.getElementById(loadingId).remove();
+            messages.innerHTML += `<div style="margin-top:10px; color:var(--gemini-color);"><b>✨ Gemini:</b> ${aiResponse}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        async function analyzeMood() {
+            const letter = document.getElementById('current-letter').innerText;
+            const feedbackBox = document.getElementById('ai-mood-feedback');
+            
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `✨ Đang phân tích cảm xúc<span class="loading-dots"></span>`;
+
+            const systemPrompt = "Bạn là một bác sĩ tâm lý. Hãy đọc tâm sự của học sinh này và đưa ra 1 lời khuyên ngắn gọn, thiết thực nhất để giảm stress ngay lập tức. Xưng hô là 'mình' và 'bạn'.";
+            const response = await callGemini(`Tâm sự: ${letter}`, systemPrompt);
+            
+            feedbackBox.innerHTML = `<b>Lời khuyên chuyên gia:</b> ${response}`;
+        }
+    </script>
+
+</body>
+</html>
